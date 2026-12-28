@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>Jeu 50 — Multijoueur</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Jeu <span>50</span></h1>
+        <p>Le jeu de nombres sur grille, à deux en ligne.</p>
+      </div>
+      <div id="connection" class="connection offline">Connexion…</div>
+    </header>
+
+    <section id="lobby" class="panel lobby">
+      <label>
+        Ton prénom ou pseudo
+        <input id="playerName" maxlength="24" autocomplete="nickname" placeholder="Ex. Alex">
+      </label>
+
+      <div class="lobby-grid">
+        <div class="lobby-card">
+          <h2>Créer une partie</h2>
+          <p>Tu obtiendras un code et un lien à envoyer à ton adversaire.</p>
+          <button id="createButton" class="primary">Créer une partie</button>
+        </div>
+
+        <div class="lobby-card">
+          <h2>Rejoindre une partie</h2>
+          <p>Entre le code reçu de l'autre joueur.</p>
+          <div class="join-row">
+            <input id="roomCodeInput" maxlength="6" autocapitalize="characters" placeholder="ABC123">
+            <button id="joinButton">Rejoindre</button>
+          </div>
+        </div>
+      </div>
+
+      <details class="rules">
+        <summary>Règles du jeu</summary>
+        <ul>
+          <li>Grille 9 × 9, le 50 est déjà posé au centre.</li>
+          <li>Chacun reçoit 4 tuiles parmi les nombres 1 à 49 et 51 à 99.</li>
+          <li>À ton tour, pose une tuile contre au moins une tuile déjà posée.</li>
+          <li>À gauche et en haut, les voisines doivent être plus petites ; à droite et en bas, plus grandes.</li>
+          <li>Tu marques 1 point par voisine touchée.</li>
+          <li>On repioche uniquement quand la main est vide.</li>
+          <li>Si aucune tuile ne peut être posée, tu en défausses une et ta main maximale diminue : 3, puis 2, puis 1.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="gamePanel" class="game hidden">
+      <aside class="panel side">
+        <div class="room-box">
+          <span>Code de la partie</span>
+          <strong id="roomCode">------</strong>
+          <button id="copyLinkButton">Copier le lien d'invitation</button>
+        </div>
+
+        <div id="players" class="players"></div>
+        <div id="status" class="status">En attente…</div>
+        <div class="pile">Pioche : <strong id="pileCount">98</strong> tuiles</div>
+
+        <button id="rematchButton" class="primary hidden">Demander une revanche</button>
+        <button id="leaveButton" class="ghost">Quitter cette partie</button>
+
+        <h2>Historique</h2>
+        <ol id="history" class="history"></ol>
+      </aside>
+
+      <section class="panel board-panel">
+        <div id="board" class="board" aria-label="Grille de jeu 9 par 9"></div>
+        <div class="hand-title">
+          <h2>Ta main</h2>
+          <span id="handHint">Choisis une tuile, puis une case éclairée.</span>
+        </div>
+        <div id="hand" class="hand"></div>
+      </section>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

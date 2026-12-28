@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: jeu-50-multijoueur
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
